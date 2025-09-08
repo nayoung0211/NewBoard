@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Board Detail</title>
+  <!-- static 폴더에 넣어둔 Bootstrap CSS 연결 -->
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="container mt-5">
+
+<h2 class="mb-4">Board Detail</h2>
+
+<table class="table table-bordered text-center align-middle">
+  <tbody>
+  <tr>
+    <th class="table-primary">id</th>
+    <td th:text="${board.id}"></td>
+  </tr>
+  <tr>
+    <th class="table-primary">title</th>
+    <td th:text="${board.boardTitle}"></td>
+  </tr>
+  <tr>
+    <th class="table-primary">writer</th>
+    <td th:text="${board.boardWriter}"></td>
+  </tr>
+  <tr>
+    <th class="table-primary">date</th>
+    <td th:text="${board.boardCreatedAt}"></td>
+  </tr>
+  <tr>
+    <th class="table-primary">hits</th>
+    <td th:text="${board.boardHits}"></td>
+  </tr>
+  <tr>
+    <th class="table-primary">contents</th>
+    <td th:text="${board.boardContents}"></td>
+  </tr>
+  </tbody>
+</table>
+
+<!-- 버튼 그룹 -->
+<div class="d-flex justify-content-end mt-3 gap-2">
+  <button class="btn btn-secondary" onclick="listReq()">list</button>
+  <button class="btn btn-primary" onclick="updateReq()">update</button>
+  <button class="btn btn-danger" onclick="deleteReq()">delete</button>
+</div>
+
+<script th:inline="javascript">
+  const listReq = () => {
+    location.href = "/board/";
+  }
+  const updateReq = () => {
+    const id = [[${board.id}]];
+    location.href = `/board/update/${id}`;
+  }
+  const deleteReq = () => {
+    const id = [[${board.id}]];
+    location.href = `/board/delete/${id}`;
+  }
+</script>
+
+</body>
+</html>

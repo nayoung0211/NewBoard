@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Update</title>
+  <!-- Bootstrap CSS 연결 -->
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="container mt-5">
+
+<h2 class="mb-4">게시글 수정</h2>
+
+<!-- 오류 메시지 표시 -->
+<div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+<form action="/board/update" method="post" name="updateForm" class="row g-3">
+  <input type="hidden" name="id" th:value="${board.id}">
+  <input type="hidden" name="boardPass" th:value="${board.boardPass}">
+  <input type="hidden" name="boardHits" th:value="${board.boardHits}">
+
+  <div class="col-12">
+    <label class="form-label">Writer</label>
+    <input type="text" name="boardWriter" th:value="${board.boardWriter}" class="form-control" readonly>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Password</label>
+    <input type="text" name="updatePass" class="form-control">
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Title</label>
+    <input type="text" name="boardTitle" th:value="${board.boardTitle}" class="form-control">
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Contents</label>
+    <textarea name="boardContents" cols="30" rows="10" class="form-control" th:text="${board.boardContents}"></textarea>
+  </div>
+
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">글 수정</button>
+    <button type="button" class="btn btn-secondary" onclick="location.href='/board/'">목록</button>
+  </div>
+</form>
+
+<!-- 기존 오류 alert -->
+<script th:if="${errorMessage}">
+  alert('[[${errorMessage}]]');
+</script>
+
+</body>
+</html>
